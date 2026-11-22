@@ -42,7 +42,7 @@ GitCode网页链接: [https://gitcode.com](https://gitcode.com/)
 
 #### (1) Snipaste
 
-![2-5.png|128](images_class2/2-5.png)
+<img src="images_class2/2-5.png" alt="2-5.png" width="128">
 
 这是一款强大的截图软件, Snipaste的名字其实拆开就是它的核心功能: **Snip(截图) + Paste(贴图)**
 
@@ -63,7 +63,7 @@ GitCode网页链接: [https://gitcode.com](https://gitcode.com/)
 
 #### (2)PixPin
 
-![2-10.png|124](images_class2/2-10.png)
+<img src="images_class2/2-10.png" alt="2-10.png" width="124">
 
 这是一款可以和Snipaste相媲美的截图软件, 它在几乎保留了Snipaste的功能之外还有一个更加强大的功能: **截取长图**
 
@@ -80,7 +80,7 @@ GitCode网页链接: [https://gitcode.com](https://gitcode.com/)
 
 #### (1) Obsidian
 
-![2-12.png|118](images_class2/2-12.png)
+<img src="images_class2/2-12.png" alt="2-12.png" width="118">
 
 Obsidian是专门写md文件的Markdown编辑器 (Markdown扩展名是.md, **这届的教程全部采用md文件编写**) , 因为md是程序员量身定制的知识管理系统, 所以每一位开发者在做项目时都有必要掌握md的基本使用方式
 例如:  
