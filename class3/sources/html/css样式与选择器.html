@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS样式与选择器</title>
+  <style>
+    p {
+      color: blue;
+    }
+
+    h2 {
+      color: violet;
+    }
+  </style>
+  <link rel="stylesheet" href="../css/外部样式.css">
+</head>
+
+<body>
+  <p>这是一个应用了CSS样式的文本</p>
+  <h1 style="color: aqua;">这是一个一级标题，使用了内联样式</h1>
+  <h2>这是一个二级标题，使用了内部样式</h2>
+  <h3>这是一个三级标题，使用了外部样式</h3>
+
+  <hr>
+  <h2>标签、类和ID选择器</h2>
+  <p>普通段落：由内部样式的p选择器设置为蓝色。</p>
+  <p class="note">带有note类：橙色。</p>
+  <p class="note important">同时带有note和important类：橙色。</p>
+  <p id="special" class="note">同时匹配类和ID：深红色。</p>
+  <span class="note">span也可以使用note类：橙色。</span>
+
+  <h2>分组选择器</h2>
+  <p class="tip">tip类：青绿色。</p>
+  <p class="reminder">reminder类：青绿色。</p>
+
+  <h2>后代与子代选择器</h2>
+  <div class="card">
+    <p>card的直接子元素：紫色。</p>
+    <div>
+      <p>card里面更深一层的段落：蓝色。</p>
+    </div>
+  </div>
+  <p>card外面的段落不受.card p影响，仍由内部样式设置为蓝色。</p>
+
+  <h2>伪类：交互状态与元素位置</h2>
+  <p><a href="#practice">把鼠标移到这里，链接文字会变红。</a></p>
+  <p>
+    <label for="nickname">昵称：</label>
+    <input type="text" id="nickname" name="nickname" placeholder="点击后输入文字，观察颜色">
+  </p>
+  <ul>
+    <li>第一项：橙色。</li>
+    <li>第二项：青绿色。</li>
+    <li>第三项：灰色。</li>
+  </ul>
+
+  <h2>了解：相邻兄弟、后续兄弟和属性选择器</h2>
+  <div class="siblings">
+    <h4>兄弟选择器的起点</h4>
+    <p>紧跟在h4后面的p：绿色。</p>
+    <p>后面另一个同级p：棕色。</p>
+    <div>
+      <p>嵌套段落与h4不同级，仍由内部样式设置为蓝色。</p>
+    </div>
+  </div>
+  <p>上面的昵称框匹配input[type="text"]，未聚焦时输入文字为绿色。</p>
+
+  <h2 id="practice">动手练习</h2>
+  <p>先预测颜色，再修改HTML或外部CSS文件，保存并刷新浏览器。</p>
+</body>
+
+</html>

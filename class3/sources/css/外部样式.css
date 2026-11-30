@@ -1,0 +1,68 @@
+/* 通配符选择器：作为本页的基础文字颜色。 */
+* {
+  color: gray;
+}
+
+/* 标签选择器。 */
+h3 {
+  color: green;
+}
+
+/* 类选择器：不同标签可以使用同一个类。 */
+.note {
+  color: orange;
+}
+
+/* ID选择器：同一页面中，id应当唯一。 */
+#special {
+  color: crimson;
+}
+
+/* 分组选择器：逗号表示分别选择。 */
+.tip,
+.reminder {
+  color: teal;
+}
+
+/* 后代选择器：不限嵌套层数。 */
+.card p {
+  color: blue;
+}
+
+/* 子代选择器：只选择直接子元素。 */
+.card > p {
+  color: purple;
+}
+
+/* 属性选择器。 */
+input[type="text"] {
+  color: green;
+}
+
+/* 状态伪类。 */
+a:hover {
+  color: red;
+}
+
+/* 与上面的属性规则优先级相同；聚焦时，这条后写的规则生效。 */
+input:focus {
+  color: darkorange;
+}
+
+/* 结构伪类。 */
+li:first-child {
+  color: orange;
+}
+
+li:nth-child(2) {
+  color: teal;
+}
+
+/* 后续兄弟与相邻兄弟：两条规则同等优先级，后写的覆盖前面的同名属性。 */
+.siblings h4 ~ p {
+  color: brown;
+}
+
+.siblings h4 + p {
+  color: green;
+}

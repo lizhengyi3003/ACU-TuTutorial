@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>显示模式练习</title>
+  <style>
+    /* 块级：设置宽度后，后面的块仍然另起一行。 */
+    .block-demo .box {
+      width: 220px;
+      height: 52px;
+      background-color: lightblue;
+    }
+
+    /* 普通文本类行内元素：直接设置宽高不按块盒子的方式生效。 */
+    .inline-demo .piece {
+      width: 220px;
+      height: 52px;
+      color: red;
+      background-color: lightyellow;
+    }
+
+    .profile {
+      background-color: lightblue;
+    }
+
+    .highlight {
+      color: red;
+    }
+
+    /* 行内图片仍可以设置尺寸；这里只设宽度，保留原始比例。 */
+    .inline-image {
+      width: 80px;
+    }
+
+    .badge {
+      display: inline-block;
+      width: 140px;
+      height: 52px;
+      background-color: lightgreen;
+    }
+
+    /* 两个140像素宽的行内块放不进260像素宽的容器。 */
+    .narrow {
+      width: 260px;
+      background-color: whitesmoke;
+    }
+
+    .as-block {
+      display: block;
+      width: 220px;
+      height: 40px;
+      background-color: mistyrose;
+    }
+
+    .as-inline {
+      display: inline;
+      width: 220px;
+      height: 40px;
+      background-color: lightyellow;
+    }
+
+    .link-buttons a {
+      display: inline-block;
+      width: 100px;
+      height: 40px;
+      background-color: lightblue;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="top">显示模式练习</h1>
+  <p>观察排列、背景区域和宽高。每次只改一处CSS，保存后刷新浏览器。</p>
+
+  <h2>1. div与span的默认排列</h2>
+  <div class="default-blocks">
+    <div>第一个div</div>
+    <div>第二个div</div>
+  </div>
+  <p class="default-inlines">
+    <span>第一个span</span>
+    <span>第二个span</span>
+  </p>
+
+  <h2>2. 块级：宽度变窄，仍然另起一行</h2>
+  <div class="block-demo">
+    <div class="box">第一个块：220×52像素</div>
+    <div class="box">第二个块：220×52像素</div>
+  </div>
+
+  <h2>3. 行内：普通span直接设置宽高不生效</h2>
+  <p class="inline-demo">
+    <span class="piece">第一个span</span>
+    <span class="piece">第二个span</span>
+  </p>
+
+  <h2>4. div组织区域，span标记局部</h2>
+  <div class="profile">
+    <h3>个人介绍</h3>
+    <p>大家好，我正在学习<span class="highlight">CSS</span>，希望做出自己的网页。</p>
+  </div>
+
+  <h2>5. 例外：行内图片也能设置尺寸</h2>
+  <p>文字旁边的图片：<img class="inline-image" src="../img/miku2.jpg" alt="项目内的示例图片"></p>
+
+  <h2>6. 行内块：并排排列，可以设置宽高</h2>
+  <div class="inline-block-demo">
+    <span class="badge">HTML：140×52</span>
+    <span class="badge">CSS：140×52</span>
+  </div>
+  <p>下面的父容器只有260像素宽，第二个行内块会换行：</p>
+  <div class="narrow">
+    <span class="badge">HTML：140×52</span>
+    <span class="badge">CSS：140×52</span>
+  </div>
+
+  <h2>7. span转换为block</h2>
+  <div class="convert-block">
+    <span class="as-block">第一个span</span>
+    <span class="as-block">第二个span</span>
+  </div>
+
+  <h2>8. div转换为inline</h2>
+  <div class="convert-inline">
+    <div class="as-inline">第一个div</div>
+    <div class="as-inline">第二个div</div>
+  </div>
+
+  <h2>9. 链接转换为inline-block</h2>
+  <div class="link-buttons">
+    <a href="#practice">开始练习</a>
+    <a href="#top">返回顶部</a>
+  </div>
+
+  <h2>10. display: none不保留布局空间</h2>
+  <p>隐藏项前面的段落。</p>
+  <div id="hidden-demo" class="hidden">这个区域被隐藏了。删除hidden类后可以重新看到它。</div>
+  <p>隐藏项后面的段落。</p>
+
+  <h2 id="practice">动手练习</h2>
+  <p>修改display、width和height，比较块级、行内和行内块的区别。</p>
+</body>
+</html>

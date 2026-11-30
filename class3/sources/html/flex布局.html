@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flex布局练习</title>
+  <style>
+    body {
+      margin: 24px;
+      font-family: sans-serif;
+      line-height: 1.6;
+      color: #253247;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+
+    /* 公共容器：不设置边框和内边距，方便计算宽度。 */
+    .demo {
+      display: flex;
+      width: 600px;
+      max-width: 100%;
+      gap: 10px;
+      background-color: aliceblue;
+      outline: 1px solid steelblue;
+    }
+
+    .item {
+      width: 70px;
+      height: 50px;
+      line-height: 50px;
+      text-align: center;
+      background-color: lightblue;
+    }
+
+    /* 用三种颜色区分项目，观察reverse时更清楚。 */
+    .item:nth-child(3n + 2) { background-color: lightpink; }
+    .item:nth-child(3n) { background-color: palegreen; }
+
+    /* 1. 主轴对齐：依次尝试flex-start、center、space-around等。 */
+    .justify-demo {
+      justify-content: space-between;
+    }
+
+    /* 2. 侧轴对齐：容器留出足够高度，项目高低不同。 */
+    .align-demo {
+      height: 140px;
+      align-items: center;
+    }
+
+    .tall {
+      height: 80px;
+      line-height: 80px;
+    }
+
+    /* 给第三个项目添加special类，观察单独对齐。 */
+    .align-demo .special {
+      align-self: flex-end;
+    }
+
+    .center-demo {
+      height: 180px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 3. 主轴改成纵向后，justify-content控制上下分布。 */
+    .direction-demo {
+      height: 240px;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 4. 放大：在没有内边距和边框时，宽度按1:2:1分配。 */
+    .grow-demo .item {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .grow-demo .wide {
+      flex: 2;
+    }
+
+    /* 收缩：基础宽度相同，中间项目承担两倍的收缩量。 */
+    .shrink-demo {
+      width: 300px;
+    }
+
+    .shrink-demo .item {
+      width: 120px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .shrink-demo .more-shrink {
+      flex-shrink: 2;
+    }
+
+    /* 5. 固定基础尺寸、不伸缩，便于观察一行能放几个。 */
+    .wrap-demo {
+      width: 320px;
+      flex-wrap: wrap;
+    }
+
+    .wrap-demo .item {
+      flex: 0 0 90px;
+    }
+
+    /* 6. 给两行额外高度，观察各行整体的侧轴分布。 */
+    .lines-demo {
+      width: 320px;
+      height: 240px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      align-content: space-between;
+    }
+
+    .lines-demo .item {
+      flex: 0 0 90px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Flex布局练习</h1>
+  <p>配合《2-4 flex布局》使用。找到对应类名，每次修改一个CSS属性，保存并刷新观察。</p>
+  <p>默认横向书写、从左向右：主轴向右，侧轴向下；修改flex-direction后，主轴方向也会变化。</p>
+
+  <section>
+    <h2>0. 开启Flex：父容器与直接子项目</h2>
+    <div class="demo basic-demo">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+    <p>父容器display: flex；直接子元素成为弹性项目。gap: 10px只设置项目之间的间距。</p>
+  </section>
+
+  <section>
+    <h2>1. 主轴对齐：justify-content</h2>
+    <div class="demo justify-demo">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+    <p>当前为space-between。尝试flex-start、flex-end、center、space-around和space-evenly。</p>
+    <p>比较后三种空间分配方式时，可以先给justify-demo设置gap: 0，观察两端与项目之间的空白。</p>
+  </section>
+
+  <section>
+    <h2>2. 侧轴对齐：align-items</h2>
+    <div class="demo align-demo">
+      <div class="item">1</div>
+      <div class="item tall">2</div>
+      <div class="item">3</div>
+    </div>
+    <p>容器高140px，中间项目高80px，另外两个高50px。当前为center，尝试flex-start和flex-end。</p>
+    <p>观察stretch时，将这一组项目的height改为auto；给第三项添加special类，可观察align-self: flex-end。</p>
+    <h3>补充：一个盒子水平、垂直居中</h3>
+    <div class="demo center-demo">
+      <div class="item">居中</div>
+    </div>
+    <p>justify-content: center配合align-items: center。</p>
+  </section>
+
+  <section>
+    <h2>3. 修改主轴方向：flex-direction</h2>
+    <div class="demo direction-demo">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+    <p>当前为column，主轴向下。justify-content: space-between负责上下分布，align-items: center负责水平居中。</p>
+    <p>尝试row、row-reverse和column-reverse，观察数字的视觉排列。HTML中的顺序始终是1、2、3。</p>
+  </section>
+
+  <section>
+    <h2>4. 弹性伸缩比例：flex</h2>
+    <h3>放大：1份、2份、1份</h3>
+    <div class="demo grow-demo">
+      <div class="item">1份</div>
+      <div class="item wide">2份</div>
+      <div class="item">1份</div>
+    </div>
+    <p>两边flex: 1，中间flex: 2。容器实际宽600px时，扣除两个10px间距，项目宽度分别为145、290、145px。</p>
+    <p>把wide的flex改成3，比较比例；如果窗口较窄，实际像素值会随容器宽度改变。</p>
+    <h3>收缩：中间项目缩得更多</h3>
+    <div class="demo shrink-demo">
+      <div class="item">1</div>
+      <div class="item more-shrink">2</div>
+      <div class="item">3</div>
+    </div>
+    <p>容器宽300px，三项基础宽度都是120px。收缩系数为1、2、1时，最终宽度为100、80、100px。</p>
+    <p>尝试将中间项目的flex-shrink改成0，再比较其他项目承担的收缩量。</p>
+  </section>
+
+  <section>
+    <h2>5. 弹性盒子换行：flex-wrap</h2>
+    <div class="demo wrap-demo">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+    <p>容器宽320px，项目flex: 0 0 90px，间距10px；一行能放三个。</p>
+    <p>改成nowrap会溢出，因为这组项目不收缩。再试试wrap-reverse，观察行的上下位置。</p>
+  </section>
+
+  <section>
+    <h2>6. 行对齐：align-content</h2>
+    <div class="demo lines-demo">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+    <p>容器高240px，项目分成两行。当前align-content: space-between，使两行分别靠近上下两端。</p>
+    <p>尝试flex-start、flex-end、center、space-around、space-evenly和stretch。align-items控制各行内部的项目，align-content控制各行整体的分布。</p>
+    <p>改成flex-wrap: nowrap后，align-content不再影响对齐；项目不收缩，会发生横向溢出。</p>
+  </section>
+</body>
+</html>

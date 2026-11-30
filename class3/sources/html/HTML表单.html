@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML表单</title>
+</head>
+<body>
+    <h1>HTML表单练习</h1>
+    <p>本页仅用于练习，请使用虚构信息和示例密码。提交不会完成注册或保存资料。</p>
+    <p>本例使用GET，提交的内容会出现在地址栏中，请勿输入真实密码。</p>
+
+    <!-- #指向当前页面；实际项目中应填写接收数据的地址。 -->
+    <form action="#" method="get">
+        <p>
+            <label for="username">用户名：</label>
+            <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+        </p>
+        <p>
+            <label for="password">示例密码：</label>
+            <input type="password" id="password" name="password" value="123456">
+        </p>
+        <p>
+            <label for="email">邮箱：</label>
+            <input type="email" id="email" name="email" placeholder="例如：demo@example.com">
+        </p>
+        <p>
+            <label for="yanzhengma">验证码：</label>
+            <input type="text" id="yanzhengma" name="code" placeholder="仅练习输入，不校验验证码">
+        </p>
+
+        <fieldset>
+            <legend>是否已满18岁</legend>
+            <input type="radio" id="age-yes" name="age" value="yes" checked>
+            <label for="age-yes">是</label>
+            <input type="radio" id="age-no" name="age" value="no">
+            <label for="age-no">否</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>爱好（可以多选）</legend>
+            <input type="checkbox" id="hobby-sing" name="hobby" value="sing">
+            <label for="hobby-sing">唱</label>
+            <input type="checkbox" id="hobby-dance" name="hobby" value="dance">
+            <label for="hobby-dance">跳</label>
+            <input type="checkbox" id="hobby-rap" name="hobby" value="rap">
+            <label for="hobby-rap">rap</label>
+            <input type="checkbox" id="hobby-basketball" name="hobby" value="basketball">
+            <label for="hobby-basketball">篮球</label>
+        </fieldset>
+
+        <p>
+            <label for="city">城市：</label>
+            <select name="city" id="city">
+                <option value="beijing">北京</option>
+                <option value="shanghai" selected>上海</option>
+                <option value="guangzhou">广州</option>
+                <option value="shenzhen">深圳</option>
+            </select>
+        </p>
+        <p>
+            <label for="intro">自我介绍：</label><br>
+            <textarea id="intro" name="intro" rows="4" cols="40" placeholder="介绍一下自己和想学习的内容"></textarea>
+        </p>
+        <p>
+            <input type="submit" value="提交（input）">
+            <button type="submit">提交（button）</button>
+            <button type="reset">恢复初始内容</button>
+            <button type="button">普通按钮（暂未绑定功能）</button>
+        </p>
+    </form>
+</body>
+</html>

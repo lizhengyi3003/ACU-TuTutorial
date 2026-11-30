@@ -1,0 +1,362 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>盒子模型练习</title>
+  <style>
+    /* 不统一设置border-box，保留原示例的默认content-box，便于计算。 */
+    body {
+      margin: 24px;
+      font-family: sans-serif;
+      line-height: 1.5;
+      color: #253247;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    .inline-block {
+      background-color: rosybrown;
+      display: inline-block;
+      height: 100px;
+      width: 500px;
+      border: solid 5px red;
+      /* border：宽度、样式、颜色；也可以写成5px solid red。 */
+    }
+
+    .boder-demo {
+      display: inline-block;
+      background-color: bisque;
+      border-color: black;
+      border-width: 3px;
+      border-style: dashed;
+      padding: 50px;
+      margin: 30px;
+      /* 沿用原类名。padding在边框内，margin在边框外。 */
+    }
+
+    .border-sample {
+      display: inline-block;
+      width: 120px;
+      padding: 12px;
+      margin: 8px;
+      border: 4px solid steelblue;
+    }
+
+    .dashed {
+      border-style: dashed;
+    }
+
+    .dotted {
+      border-style: dotted;
+    }
+
+    .double {
+      border-style: double;
+    }
+
+    .different-sides {
+      width: 240px;
+      margin-top: 16px;
+      padding: 16px;
+      border-top: 2px solid red;
+      border-right: 3px dashed green;
+      border-bottom: 4px dotted blue;
+      border-left: 5px double black;
+    }
+
+    .rounded-card {
+      width: 240px;
+      padding: 20px;
+      margin: 24px 0;
+      background-color: aliceblue;
+      border: 2px solid steelblue;
+      border-radius: 16px;
+      /* 水平偏移、垂直偏移、模糊半径、扩展半径、颜色。 */
+      box-shadow: 4px 6px 12px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .circle,
+    .pill {
+      display: inline-block;
+      text-align: center;
+      background-color: lightpink;
+    }
+
+    .circle {
+      width: 100px;
+      height: 100px;
+      line-height: 100px;
+      border-radius: 50%;
+    }
+
+    .pill {
+      width: 180px;
+      height: 48px;
+      line-height: 48px;
+      border-radius: 24px;
+    }
+
+    .spacing-stage {
+      /* 独立包住演示盒子的外边距，灰色区域便于观察margin。 */
+      display: flow-root;
+      background-color: #edf0f4;
+    }
+
+    .spacing-box {
+      width: 240px;
+      background-color: bisque;
+      border: 3px dashed black;
+      padding: 10px 20px 30px 40px;
+      margin: 20px 30px;
+    }
+
+    .center-stage {
+      border: 1px dashed gray;
+    }
+
+    .container {
+      box-sizing: border-box;
+      width: 90%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: lightblue;
+    }
+
+    .size-demo {
+      display: inline-block;
+      vertical-align: top;
+      width: 200px;
+      height: 100px;
+      padding: 20px;
+      border: 5px solid steelblue;
+      margin: 10px;
+      background-color: aliceblue;
+    }
+
+    .content-box {
+      box-sizing: content-box;
+    }
+
+    .border-box {
+      box-sizing: border-box;
+    }
+
+    /* 这些是普通块级盒子，不能改成inline-block来观察外边距合并。 */
+    .merge-stage {
+      display: flow-root;
+      width: 300px;
+      background-color: #edf0f4;
+    }
+
+    .first {
+      height: 60px;
+      margin-bottom: 30px;
+      background-color: lightblue;
+    }
+
+    .second {
+      height: 60px;
+      margin-top: 50px;
+      background-color: lightpink;
+    }
+
+    .collapse-stage {
+      /* 边框阻止外边距继续合并到演示区外，便于比较父盒子位置。 */
+      display: flow-root;
+      width: 340px;
+      background-color: #edf0f4;
+      border: 1px dashed gray;
+    }
+
+    .parent {
+      width: 300px;
+      background-color: lightblue;
+      outline: 2px solid steelblue;
+    }
+
+    .child {
+      height: 80px;
+      margin-top: 40px;
+      background-color: lightpink;
+    }
+
+    .parent.fixed {
+      /* 保留子盒子的margin，让父盒子与子盒子的外边距不合并。 */
+      display: flow-root;
+    }
+
+    .overflow-demo {
+      display: inline-block;
+      vertical-align: top;
+      box-sizing: border-box;
+      width: 240px;
+      height: 120px;
+      padding: 10px;
+      border: 2px solid steelblue;
+      margin: 0 16px 0 0;
+    }
+
+    .wide-content {
+      width: 400px;
+      background-color: lightyellow;
+    }
+
+    .overflow-hidden {
+      overflow: hidden;
+    }
+
+    .overflow-scroll {
+      overflow: scroll;
+    }
+
+    .overflow-auto {
+      overflow: auto;
+    }
+
+    .overflow-clip {
+      overflow: clip;
+    }
+
+    .visible-stage {
+      /* visible内容会画到盒子外，提前给后面的示例留出观察空间。 */
+      min-height: 280px;
+    }
+
+    .overflow-visible {
+      overflow: visible;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>盒子模型练习</h1>
+  <p>配合《2-3 盒子模型》观察效果。每次只修改一处CSS，保存后刷新，并在开发者工具中查看盒模型。</p>
+
+  <section>
+    <h2>1. 原来的两个盒子：边框、内边距与外边距</h2>
+    <p>第一个盒子的内容区是500 × 100px，加上四边5px边框后，边框区域是510 × 110px。</p>
+    <div class="inline-block">这是一个转换成行内块元素的div标签</div>
+    <div class="boder-demo">这是一个边框示例</div>
+    <p>第二个盒子的padding是50px，margin是30px。先分别改成0，观察边框内外的变化。两个盒子都是inline-block，不会发生后面的上下外边距合并。</p>
+  </section>
+
+  <section>
+    <h2>2. 边框样式与单边设置</h2>
+    <div class="border-sample">solid 实线</div>
+    <div class="border-sample dashed">dashed 虚线</div>
+    <div class="border-sample dotted">dotted 点线</div>
+    <div class="border-sample double">double 双线</div>
+    <div class="different-sides">上：红色实线；右：绿色虚线；下：蓝色点线；左：黑色双线。</div>
+    <p>练习：把border-style改成none；再分别修改border-left-width和border-bottom-color。</p>
+  </section>
+
+  <section>
+    <h2>3. 圆角与阴影</h2>
+    <div class="rounded-card">圆角16px，带外阴影。修改圆角和阴影参数，观察外观变化。</div>
+    <div class="circle">圆形</div>
+    <div class="pill">胶囊形</div>
+    <p>圆角和阴影不会改变盒子在普通布局中占据的尺寸。练习：给阴影加上inset，观察内阴影。</p>
+  </section>
+
+  <section>
+    <h2>4. 内外边距的方向与背景</h2>
+    <div class="spacing-stage">
+      <div class="spacing-box">padding：上10、右20、下30、左40px；margin：上下20、左右30px。</div>
+    </div>
+    <p>米色区域包含内边距，盒子背景不会覆盖外边距；外侧露出的灰色是父容器背景。四个值按上、右、下、左排列。</p>
+  </section>
+
+  <section>
+    <h2>5. 版心水平居中</h2>
+    <div class="center-stage">
+      <div class="container">width: 90%；max-width: 960px；margin: 0 auto。</div>
+    </div>
+    <p>左右空白相等。拖动窗口观察宽度变化，再把width改成固定的600px；窗口足够宽时，它仍会水平居中。</p>
+  </section>
+
+  <section>
+    <h2>6. 相同width和height，不同box-sizing</h2>
+    <p>两个盒子都设置width: 200px、height: 100px、padding: 20px、border: 5px、margin: 10px。</p>
+    <div class="size-demo content-box">content-box<br />边框区域：250 × 150px</div>
+    <div class="size-demo border-box">border-box<br />边框区域：200 × 100px</div>
+    <p>前者的width控制内容区，后者的width包含内边距和边框。两者的margin都在指定宽高之外。</p>
+  </section>
+
+  <section>
+    <h2>7. 相邻兄弟盒子的上下外边距合并</h2>
+    <div class="merge-stage">
+      <div class="first">第一个盒子：margin-bottom: 30px</div>
+      <div class="second">第二个盒子：margin-top: 50px</div>
+    </div>
+    <p>中间的灰色空隙是50px。两个正外边距合并后取较大值，不是相加得到80px。</p>
+  </section>
+
+  <section>
+    <h2>8. 父子盒子的外边距塌陷与处理</h2>
+    <p>灰色是外层观察区，蓝色轮廓标出父盒子边界。子盒子都设置了margin-top: 40px。</p>
+    <h3>发生塌陷：父盒子一起向下移动40px</h3>
+    <div class="collapse-stage">
+      <div class="parent">
+        <div class="child">子盒子：顶部外边距与父盒子合并</div>
+      </div>
+    </div>
+    <h3>父盒子设置display: flow-root</h3>
+    <div class="collapse-stage">
+      <div class="parent fixed">
+        <div class="child">子盒子：外边距保留在父盒子内部</div>
+      </div>
+    </div>
+    <p>第二组上方的40px能看到父盒子的浅蓝色背景。练习：移除fixed类，再分别尝试给父盒子添加顶部边框，或把留白改成父盒子的padding。</p>
+  </section>
+
+  <section>
+    <h2>9. 溢出：hidden、scroll、auto与clip</h2>
+    <p>外层边框区域是240 × 120px，内部第一块宽400px，后面的段落还会造成纵向溢出。</p>
+    <h3>hidden：裁剪内容，不提供滚动条</h3>
+    <div class="overflow-demo overflow-hidden">
+      <div class="wide-content">这块内容宽400px，比外层盒子更宽。</div>
+      <p>第一段内容：继续增加文字。</p>
+      <p>第二段内容：观察固定高度是否足够。</p>
+      <p>第三段内容：超出部分被裁剪。</p>
+    </div>
+    <h3>scroll：保留滚动机制</h3>
+    <div class="overflow-demo overflow-scroll">
+      <div class="wide-content">这块内容宽400px，比外层盒子更宽。</div>
+      <p>第一段内容：继续增加文字。</p>
+      <p>第二段内容：观察固定高度是否足够。</p>
+      <p>第三段内容：滚动后可以看到。</p>
+    </div>
+    <h3>auto：按需滚动</h3>
+    <div class="overflow-demo overflow-auto">
+      <div class="wide-content">这块内容宽400px，比外层盒子更宽。</div>
+      <p>第一段内容：继续增加文字。</p>
+      <p>第二段内容：观察固定高度是否足够。</p>
+      <p>第三段内容：滚动后可以看到。</p>
+    </div>
+    <h3>clip：裁剪内容，不建立滚动容器</h3>
+    <div class="overflow-demo overflow-clip">
+      <div class="wide-content">这块内容宽400px，比外层盒子更宽。</div>
+      <p>第一段内容：继续增加文字。</p>
+      <p>第二段内容：观察固定高度是否足够。</p>
+      <p>第三段内容：超出部分被裁剪。</p>
+    </div>
+    <p>练习：删除多余段落，并把wide-content的宽度改为100%，比较scroll与auto。滚动条是否常驻可见，还受系统和浏览器设置影响。</p>
+    <p>再把auto示例改为overflow-x: hidden、overflow-y: auto，观察横向裁剪和纵向滚动。</p>
+    <h3>visible：默认允许内容显示到盒子外</h3>
+    <div class="visible-stage">
+      <div class="overflow-demo overflow-visible">
+        <div class="wide-content">这块内容宽400px，会显示到右侧边框外。</div>
+        <p>第一段内容：继续增加文字。</p>
+        <p>第二段内容：观察固定高度是否足够。</p>
+        <p>第三段内容：会显示到下方边框外。</p>
+      </div>
+    </div>
+  </section>
+</body>
+
+</html>
