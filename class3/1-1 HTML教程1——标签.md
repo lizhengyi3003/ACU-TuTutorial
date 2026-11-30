@@ -16,7 +16,7 @@ html文件的后缀名一般为.html和.htm（两者无本质差异，感兴趣�
 + 单标签：`<input>`这就是一个单标签
 
 3. 创建一个网页
-   在先前的课程中已经准备好了前端需要的相关环境吗？这里我们使用快捷方式,通过！填充一个空白网页![alt text](sources/img/image.png)
+   在先前的课程中已经准备好了前端需要的相关环境吗？我们使用vscode,这里我们使用快捷方式,通过！填充一个空白网页![alt text](sources/img/image.png)
    然后就会创建出下面的一段代码
 ```html
    <!DOCTYPE html>
