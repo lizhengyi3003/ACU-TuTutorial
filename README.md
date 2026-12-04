@@ -5,8 +5,7 @@
 基础工具，常用网站，git，github，gitcode，阿里云
 
 第三节第四节（lyh）
-html，css，js
-ajax，nodejs
+html，css，js，ajax，nodejs
 
 第五节（张y）
 基础python，数据库（推荐mysql,sqlite），数据库管理器
@@ -14,7 +13,7 @@ ajax，nodejs
 第六节（史hy）
 框架Django(fastapi)
 
-第七节(李zy，史hy，每人负责两个项目)
+第七节(李zy，史hy)
 应用，实践
 
 第八节(李zy）
