@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS 基础语法练习</title>
+</head>
+
+<body>
+  <script>
+    // 第一章 JS 基础语法 1（按 F12 打开控制台查看输出）
+
+    // 1. 变量：let 可以重新赋值，const 声明时赋值。变量名区分大小写，常用小驼峰。
+    let a = 10;
+    let b = 20;
+    console.log(a);
+    console.log(b);
+    let classHours;
+    classHours = 2;
+    classHours = 3;
+    const minutesPerClass = 45;
+
+    // 2. 分号：语句末尾通常写分号。一条语句也可以跨行。
+    const totalMinutes =
+      classHours * minutesPerClass;
+
+    // 3. 输入输出：页面输出、提示框、控制台、输入框。
+    document.write("<h2>JS 基础语法练习</h2>");
+    document.write(totalMinutes + " 分钟");
+    alert("本节课共 " + totalMinutes + " 分钟");
+    const userName = prompt("你叫什么名字？");
+    console.log(userName); // 确定时得到文本，取消时得到 null
+
+    // 4. 注释：双斜线后面是单行注释。
+    /* 多行注释可以跨行，
+       用来说明一段代码。 */
+
+    // 5. 数据类型与转换
+    let hours;
+    const partner = null;
+    console.log(typeof 2, typeof "2", typeof true); // number string boolean
+    console.log(hours, partner); // undefined null
+    console.log("2" + 1, Number("2") + 1, String(2)); // "21"、3、"2"
+    console.log(Number.isNaN(Number("两节"))); // true
+    console.log(Number(""), Number(null)); // 0 0
+
+    // 6. 算术：加、减、乘、除、取余、乘方。括号里的运算优先。
+    console.log(5 + 2, 5 - 2, 5 * 2, 5 / 2, 5 % 2, 5 ** 2);
+    console.log((2 + 3) * minutesPerClass); // 225
+    console.log(225 / 60, 225 % 60); // 3.75 小时，整小时以外余下 45 分钟
+
+    // 7. 字符串：去两端空格、读长度、查找文字、拼接和模板字符串。
+    const name = "  小林  ".trim();
+    console.log(name.length, name.includes("林")); // 2 true
+    console.log("姓名：" + name);
+    console.log(`${name}报名了 ${classHours} 课时，共 ${totalMinutes} 分钟。`);
+
+    // 第二章 JS 基础语法 2
+
+    // 1. 比较与逻辑：成绩在 0 到 100 之间，并且学员有出勤。
+    const score = 85;
+    const absent = false;
+    console.log(score > 60, score >= 60, score < 90, score <= 100);
+    console.log(score === "85", score !== 0); // false true
+    console.log(null == undefined, null === undefined); // true false
+    console.log(score >= 0 && score <= 100 && !absent); // true
+    console.log(absent || score < 60); // false
+    console.log(typeof userName === "string" && userName.trim() !== ""); // 取消输入时会跳过右边
+
+    // 2. 数组：从索引 0 开始读写元素，再练习首尾增删和指定位置删除。
+    const scores = [85, 60];
+    console.log(Array.isArray(scores), scores.length); // true 2
+    console.log(scores[0], scores[scores.length - 1], scores[2]); // 85 60 undefined
+    scores[0] = 88;
+    console.log(scores.push(49));    // 末尾新增，返回长度 3
+    console.log(scores.pop());       // 移除末尾的 49
+    console.log(scores.unshift(90)); // 开头新增，返回长度 3
+    console.log(scores.shift());     // 移除开头的 90
+    scores.splice(1, 1);             // 从索引 1 起删除一个元素
+    console.log(scores);             // [88]
+
+    // 3. 分支与循环
+    if (score >= 90) {
+      console.log("优秀");
+    } else if (score >= 60) {
+      console.log("及格");
+    } else {
+      console.log("需要补测");
+    }
+    for (let i = 1; i <= 3; i += 1) {
+      console.log(i); // 1、2、3
+    }
+    for (const mark of [50, 60, 85]) {
+      if (mark < 60) continue; // 跳过不及格的分数
+      console.log(mark);       // 60
+      break;                   // 找到第一个及格分数就结束循环
+    }
+
+    // 4. 函数：score 是形参，调用时传入的 85 是实参。
+    function isPassing(score) {
+      return score >= 60;
+    }
+    console.log(isPassing(85)); // true
+
+    function printScore(score) {
+      console.log(score);
+    }
+    console.log(printScore(85)); // 先输出 85，函数没有 return，再输出 undefined
+
+    // 函数表达式：把匿名函数赋给变量，再通过变量调用。
+    const checkScore = function (score) {
+      return score >= 60;
+    };
+    console.log(checkScore(59)); // false
+
+    // 立即执行函数的两种写法：调用括号分别放在外层括号外面和里面。
+    (function (score) {
+      console.log(score);
+    })(85);
+    (function (score) {
+      console.log(score);
+    }(85));
+
+    // 5. 对象：把同一名学生的姓名和成绩放在一起。
+    const student = { name: "小林", score: 85 };
+    console.log(student.score); // 查询：85
+    student.score = 88;         // 修改分数
+    student.note = "已复核";    // 新增备注
+    delete student.note;        // 删除备注
+    student.isPassing = isPassing;
+    console.log(student.isPassing(student.score)); // 调用方法：true
+    for (const key in student) {
+      console.log(key, student[key]); // 遍历属性，按名称取值
+    }
+
+    // 6. 综合练习：从全班成绩中得到及格名单和平均分。
+    function summarize(students) {
+      const passedNames = [];
+      if (students.length === 0) {
+        return { passedNames: passedNames, average: null };
+      }
+      let total = 0;
+      for (const student of students) {
+        total += student.score;
+        if (isPassing(student.score)) {
+          passedNames.push(student.name);
+        }
+      }
+      return { passedNames: passedNames, average: total / students.length };
+    }
+
+    const students = [
+      { name: "小林", score: 85 },
+      { name: "小陈", score: 60 },
+      { name: "小周", score: 50 }
+    ];
+    console.log(summarize(students)); // 及格名单 ["小林", "小陈"]，平均分 65
+    console.log(summarize([{ name: "小周", score: 0 }])); // 空名单，平均分 0
+    console.log(summarize([])); // 空名单，平均分 null
+  </script>
+</body>
+
+</html>

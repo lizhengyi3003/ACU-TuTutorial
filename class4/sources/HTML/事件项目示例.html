@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    /* header部分 */
+    .acu-header {
+      display: flex;
+      position: relative;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .acu-logo1 {
+      width: 100px;
+    }
+
+    /* 搜索栏 */
+    .acu-search {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 0 5px;
+      box-sizing: border-box;
+      height: 50px;
+      width: 45px;
+      position: absolute;
+      right: 0;
+      border-radius: 50px;
+      background-image: linear-gradient(to left,
+          rgb(255, 254, 193),
+          rgb(153, 167, 105));
+      max-width: 100%;
+      box-shadow: 0 0 10px 5px black;
+      transition: all 0.5s;
+    }
+
+    .acu-search.active {
+      width: 250px;
+    }
+
+    /* 搜索文本框 */
+    .acu-search-text {
+      margin-left: 10px;
+      align-self: center;
+      height: 30px;
+      width: 0;
+      background-color: #fffdd0;
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.5s ease, width 0.5s ease;
+    }
+
+    .acu-search-text.active {
+      opacity: 1;
+      width: calc(100% - 30%);
+      /* 宽度=容器宽-图标宽 */
+    }
+
+    /* 搜索图片 */
+    .acu-search-img {
+      cursor: pointer;
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      right: 3px;
+      top: 3px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="acu-header">
+    <!-- logo -->
+    <img src="../img/logo1.png" alt="" class="acu-logo1" />
+    <!-- logo -->
+    <div class="acu-search">
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const search = document.querySelector('.acu-search')
+      const events = ['mouseenter', 'mouseleave']
+      let isInputFocused = false//文本框锁定判断
+      let timer = null
+      search.innerHTML = search.innerHTML =
+        `<img src="../img/搜索.png" alt="搜索" class="acu-search-img" width="40">`
+
+
+      events.forEach(event => {
+        search.addEventListener(event, () => {
+          clearTimeout(timer)//每次触发先移除，避免叠加
+          if (event === 'mouseenter') {
+            search.classList.add('active')
+            //如果事先没有文本框
+            if (!search.querySelector('.acu-search-text')) {
+              search.innerHTML =
+                `<input type="text" class="acu-search-text" placeholder="请输入搜索内容" />
+                <img src="../img/搜索.png" alt="搜索" class="acu-search-img" width="40">`
+
+              const searchInput = search.querySelector('.acu-search-text')
+              searchInput.classList.add('active')
+              // 添加文本框锁定判断，锁定则取消移除鼠标恢复
+              searchInput.addEventListener('focus', () => {
+                isInputFocused = true
+              })
+              //失去锁定后恢复
+              searchInput.addEventListener('blur', () => {
+                isInputFocused = false
+                search.classList.remove('active')
+                searchInput.classList.remove('active')
+                timer = setTimeout(() => {
+                  search.innerHTML = `<img src="../img/搜索.png" alt="搜索" class="acu-search-img" width="40">`
+                }, 100)
+                // 设置延迟，避免多次触发
+              })
+            }
+          }
+          //事先如果存在文本框
+          else {
+            if (!isInputFocused) {
+              search.classList.remove('active')
+              const searchInput = search.querySelector('.acu-search-text')
+              if (searchInput) {
+                searchInput.classList.remove('active')
+              }
+              timer = setTimeout(() => {
+                search.innerHTML = `<img src="../img/搜索.png" alt="搜索" class="acu-search-img" width="40">`
+              }, 100)
+            }
+          }
+        })
+      })
+    })
+    //防抖，如果快了好像还是存在问题？
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <button id="signup" type="button">报名</button>
+  <p id="result">等待报名</p>
+
+  <script>
+    const button = document.querySelector('#signup')
+    const result = document.querySelector('#result')
+    function showResult() {
+      result.innerText = '报名成功'
+    }
+    button.addEventListener('click', showResult)
+  </script>
+  <!------------------分割线-------------------->
+  <script>
+    // document全局对象监听整个网页
+    document.addEventListener('keyup', function (e) {
+      if (e.key === 'Enter') {
+        alert('按下了回车键')
+      }
+    })
+  </script>
+  <!------------------分割线-------------------->
+  <script>
+    button.addEventListener('click', function () {
+      this.innerText = '已报名'
+      this.disabled = true
+    })
+  </script>
+  <!------------------分割线-------------------->
+  <div id="sessions">
+    <button type="button">报名上午场</button>
+    <button type="button">报名下午场</button>
+  </div>
+  <script>
+    const sessions = document.querySelector('#sessions')
+    sessions.addEventListener('click', function (e) {
+      if (e.target.matches('button')) {
+        //match也是一种方法
+        alert('报名了' + e.target.innerText)
+      }
+    })
+  </script>
+</body>
+
+</html>

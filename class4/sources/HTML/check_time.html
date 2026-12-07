@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <button onclick="gettime()">点击查看日期</button>
+  <hr>
+  <div class="time"></div>
+  <script>
+    const date = new Date();
+    function gettime() { document.querySelector('.time').innerHTML = `${date.getFullYear()}年${date.getMonth()}月${date.getDate()}日，星期${date.getDay()}` }    </script>
+</body>
+
+</html>

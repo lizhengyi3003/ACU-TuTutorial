@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作室留言板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 42rem; margin: 3rem auto; padding: 0 1rem; font-family: "Source Sans 3", sans-serif; line-height: 1.6; color: #26382f; }
+    ul { padding-left: 1.5rem; }
+    li { margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    form { border-top: 1px solid #c8d7cd; padding-top: 1rem; }
+    textarea { display: block; width: 100%; margin: .5rem 0; padding: .6rem; font: inherit; }
+    button { padding: .4rem 1rem; font: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>工作室留言板</h1>
+    <ul id="comments" aria-label="评论列表"></ul>
+    <form>
+      <label for="text">写条评论</label>
+      <textarea id="text" rows="3" maxlength="200" required></textarea>
+      <button type="submit" disabled>发表评论</button>
+    </form>
+    <p id="status" role="status">正在读取评论……</p>
+  </main>
+  <script>
+    const list = document.querySelector('#comments')
+    const form = document.querySelector('form')
+    const input = document.querySelector('#text')
+    const button = document.querySelector('button')
+    const statusLine = document.querySelector('#status')
+
+    function showComment(text) {
+      const item = document.createElement('li')
+      item.textContent = text
+      list.appendChild(item)
+    }
+
+    function loadComments() {
+      const xhr = new XMLHttpRequest()
+      xhr.open('GET', '/comments')
+      xhr.addEventListener('loadend', () => {
+        if (xhr.status !== 200) {
+          statusLine.textContent = '读取失败，请确认服务已启动后刷新页面。'
+          return
+        }
+        const comments = JSON.parse(xhr.responseText)
+        comments.forEach(showComment)
+        statusLine.textContent = ''
+        button.disabled = false
+      })
+      xhr.send()
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault()
+      const text = input.value.trim()
+      if (!text) {
+        statusLine.textContent = '写点内容再发表吧。'
+        input.focus()
+        return
+      }
+      button.disabled = true
+      input.readOnly = true
+      statusLine.textContent = '正在发表……'
+      const xhr = new XMLHttpRequest()
+      xhr.open('POST', '/comments')
+      xhr.setRequestHeader('Content-Type', 'application/json')
+      xhr.addEventListener('loadend', () => {
+        button.disabled = false
+        input.readOnly = false
+        if (xhr.status === 201) {
+          const comment = JSON.parse(xhr.responseText)
+          showComment(comment.text)
+          input.value = ''
+          statusLine.textContent = '评论已发表。'
+        } else {
+          statusLine.textContent = xhr.status === 400 ? JSON.parse(xhr.responseText).message : '发表失败，请检查服务后重试。'
+        }
+        input.focus()
+      })
+      xhr.send(JSON.stringify({ text }))
+    })
+
+    loadComments()
+  </script>
+</body>
+</html>

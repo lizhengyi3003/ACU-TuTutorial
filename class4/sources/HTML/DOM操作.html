@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <p class="tip1">等待通知</p>
+  <p class="tip2">等待通知</p>
+  <script>
+    const tip1 = document.querySelector('.tip1')
+    const tip2 = document.querySelector('.tip2')
+    tip1.innerText = '报名状态：<strong>已开放</strong>'
+    tip2.innerHTML = '报名状态：<strong>已开放</strong>'
+  </script>
+  <!------------------分割线-------------------->
+  <p class="tip">报名已开放</p>
+  <script>
+    const tip = document.querySelector('.tip')
+    tip.style.color = 'green'
+    tip.style.fontSize = '20px'
+  </script>
+  <!------------------分割线-------------------->
+  <style>
+    .tab {
+      padding: 6px 12px;
+    }
+
+    .active {
+      background-color: navy;
+      color: white;
+    }
+  </style>
+  <button class="tab">报名须知</button>
+  <script>
+    const tab = document.querySelector('.tab')
+    tab.classList.add('active')
+  </script>
+  <!------------------分割线-------------------->
+  <label><input id="agree" type="checkbox">已阅读报名须知</label>
+  <button id="submitBtn">提交报名</button>
+  <script>
+    const agree = document.querySelector('#agree')
+    const submitBtn = document.querySelector('#submitBtn')
+    agree.checked = true
+    submitBtn.disabled = true
+  </script>
+  <!------------------分割线-------------------->
+  <h1 id="course" data-course-id="03">DOM 基础课</h1>
+  <p id="result"></p>
+
+  <script>
+    const course = document.querySelector('#course')
+    const result = document.querySelector('#result')
+
+    // 1. 读取标题上的 data-course-id，把编号显示在段落里。
+    result.innerText = `课程编号：${course.dataset.courseId}`
+
+    // 2. 添加报名状态。+= 会保留前面的文字，\n 表示换行。
+    course.dataset.status = '已开放'
+    result.innerText += `\n开放报名后：${course.dataset.status}`
+
+    // 3. 修改同一个属性，再读出它的新值。
+    course.dataset.status = '已截止'
+    result.innerText += `\n截止报名后：${course.dataset.status}`
+
+    // 4. 删除报名状态。再次读取这个属性，结果为 undefined。
+    delete course.dataset.status
+    result.innerText += `\n清除状态后：${course.dataset.status}`
+  </script>
+</body>
+
+</html>
