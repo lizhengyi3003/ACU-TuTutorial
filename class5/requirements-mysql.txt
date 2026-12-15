@@ -1,0 +1,6 @@
+# 2-3 MySQL 示例需要的依赖
+# 安装方式（在 class5 目录，先创建虚拟环境）：
+#     python -m venv .venv
+#     .\.venv\Scripts\python.exe -m pip install -r requirements-mysql.txt
+# SQLite 主线使用 Python 标准库 sqlite3，不需要任何第三方包。
+mysql-connector-python>=8.3
