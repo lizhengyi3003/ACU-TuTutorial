@@ -1,0 +1,22 @@
+# 练习时生成的数据，不进仓库
+data/
+
+# 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 本地数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 导出的表格
+*.csv
+
+# 环境变量与密码
+.env
+.env.*
